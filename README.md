@@ -59,8 +59,14 @@ portfolio-catalog/
 │   ├── master_commodities.sqlite
 │   ├── master_crypto.sqlite
 │   └── master_insurers_ulips.sqlite
-├── documentation/
-│   └── DATABASE_SCHEMA.md        # Comprehensive auto-generated catalog report
+├── docs/
+│   ├── README.md                 # Documentation hub & quick start
+│   ├── ARCHITECTURE.md           # System architecture & design
+│   ├── DATA_FLOW.md              # Pipeline & module data flows
+│   ├── DATABASE_SCHEMA.md        # ER diagrams & schema reference
+│   ├── CONFIGURATION.md          # Settings, URLs, enums & rules
+│   ├── OPERATIONS_AND_CI.md      # CLI, testing, CI/CD & client integration
+│   └── LIVE_CATALOG_REPORT.md    # Auto-generated live catalog health report
 ├── tests/                        # Automated unit & schema test suite
 ├── orchestrator.py               # Master CLI entry point
 └── .github/workflows/
@@ -103,4 +109,4 @@ python -m unittest discover -s tests -v
 
 ## ⏰ Automated GitHub Actions Workflow
 
-The workflow at `.github/workflows/daily_update.yml` runs automatically Monday through Friday at **11:30 PM IST** (`18:00 UTC`), updates the local SQLite catalogs, regenerates `documentation/DATABASE_SCHEMA.md`, and commits the updated catalogs back to the repository.
+The workflow at `.github/workflows/daily_update.yml` runs automatically every 2 hours (`5 */2 * * *`), updates the local SQLite catalogs, regenerates `docs/LIVE_CATALOG_REPORT.md`, and commits the updated catalogs back to the repository.

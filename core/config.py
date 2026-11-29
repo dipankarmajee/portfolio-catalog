@@ -8,7 +8,7 @@ from pathlib import Path
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-DOCS_DIR = BASE_DIR / "documentation"
+DOCS_DIR = BASE_DIR / "docs"
 
 # Ensure directories exist
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -24,7 +24,7 @@ DB_CRYPTO = DATA_DIR / "master_crypto.sqlite"
 DB_INSURERS_ULIPS = DATA_DIR / "master_insurers_ulips.sqlite"
 
 # Schema Documentation Output
-OUTPUT_DOCS_PATH = DOCS_DIR / "DATABASE_SCHEMA.md"
+OUTPUT_DOCS_PATH = DOCS_DIR / "LIVE_CATALOG_REPORT.md"
 
 # Network & HTTP Defaults
 DEFAULT_TIMEOUT = 30

@@ -8,7 +8,7 @@ on:
       - 'README.md'
       - '.gitignore'
       - 'data/**'
-      - 'documentation/**'
+      - 'docs/**'
   schedule:
     # Runs twice a day (every 12 hours):
     # 00:30 UTC = 06:00 AM IST (captures overnight AMFI mutual fund NAVs & pre-market updates)
@@ -39,7 +39,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Ensure Target Directories Exist
-        run: mkdir -p data documentation fallback
+        run: mkdir -p data docs fallback
 
       - name: Run Master Catalog Pipeline
         run: python orchestrator.py --all
@@ -49,7 +49,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add -f data/*.sqlite documentation/DATABASE_SCHEMA.md
+          git add -f data/*.sqlite docs/LIVE_CATALOG_REPORT.md
 
           if git diff --staged --quiet; then
             echo "No changes detected across databases or schema documentation."

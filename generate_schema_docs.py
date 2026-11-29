@@ -1,6 +1,6 @@
 """
 generate_schema_docs.py
-Inspects all master SQLite databases and generates documentation/DATABASE_SCHEMA.md.
+Inspects all master SQLite databases and generates docs/LIVE_CATALOG_REPORT.md.
 """
 
 from datetime import datetime, timezone
